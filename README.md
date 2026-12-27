@@ -4,18 +4,9 @@ Tell your assistant what you ate. It finds the foods, logs them with grams, and 
 
 This plugin connects Claude to your [ScanMyMeals](https://scanmymeals.com) account and brings four skills: log food, check the day, review the week, plan a meal.
 
-## Install in Claude Code
+## Start
 
-```
-claude plugin marketplace add scanmymeals/scanmymeals
-claude plugin install scanmymeals@scanmymeals
-```
-
-Then run `/mcp`, choose **scanmymeals** and sign in. Nothing to copy, no key.
-
-## Other assistants
-
-The server speaks MCP over Streamable HTTP at `https://api.scanmymeals.com/mcp`. ChatGPT, Claude, Cursor and Codex: see [the docs](https://api.scanmymeals.com/docs).
+Add ScanMyMeals to your assistant, sign in with your account, and allow what it may do. There is no key to copy. [The guide](https://api.scanmymeals.com/docs) shows the way for Claude, Claude Code, ChatGPT, Codex and Cursor.
 
 ## Try it
 
@@ -38,10 +29,10 @@ You choose at sign-in: reading only, or "log and change". With "log and change" 
 - **Send** a problem report to our support, or a report about an offensive name.
 - **Use AI features**, which stay off unless you allow them: read a photo or label, ask the ScanMyMeals coach.
 
-They can't pay, buy, or change or cancel your subscription, can't change your sign-in, and don't message other people. Tools that delete or replace something are marked, so your assistant can ask first. You can disconnect at any time in Settings, "Connect your AI".
+They can't pay, buy, or change or cancel your subscription, can't change your sign-in, and don't message other people. Tools that delete or replace something are marked, so your assistant can ask first. You can disconnect at any time in the app under "Connect your AI".
 
 Nutrition values come from the Swiss Food Composition Database and the USDA. Grams estimated from words or a photo are estimates. General information, not medical advice.
 
 ## Data and support
 
-The plugin itself is text and one address: no code runs on your computer, and it collects nothing. Your data goes to `api.scanmymeals.com`, as the [privacy policy](https://scanmymeals.com/privacy) says. Questions: info@scanmymeals.com
+The plugin itself is text and one address: no code runs on your computer, and it collects nothing. Your data goes to ScanMyMeals, as the [privacy policy](https://scanmymeals.com/privacy) says. Questions: info@scanmymeals.com

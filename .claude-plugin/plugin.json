@@ -1,7 +1,7 @@
 {
   "name": "scanmymeals",
   "displayName": "ScanMyMeals",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Log meals in a chat and see calories, macros, vitamins and minerals against your own targets.",
   "author": {
     "name": "ScanMyMeals",
