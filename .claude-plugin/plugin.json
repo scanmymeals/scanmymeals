@@ -12,7 +12,7 @@
   "repository": "https://github.com/scanmymeals/scanmymeals",
   "license": "MIT",
   "keywords": ["nutrition", "calories", "macros", "protein", "vitamins", "food log", "health"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://api.scanmymeals.com/docs",
   "supportUrl": "https://scanmymeals.com/contact",
   "privacyPolicyUrl": "https://scanmymeals.com/privacy",
