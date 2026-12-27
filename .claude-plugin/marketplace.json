@@ -1,0 +1,13 @@
+{
+  "name": "scanmymeals",
+  "owner": { "name": "ScanMyMeals", "email": "info@scanmymeals.com" },
+  "metadata": { "description": "The ScanMyMeals plugin: your food log in your assistant." },
+  "plugins": [
+    {
+      "name": "scanmymeals",
+      "source": "./",
+      "description": "Log meals in a chat and see calories, macros, vitamins and minerals against your own targets.",
+      "category": "health"
+    }
+  ]
+}

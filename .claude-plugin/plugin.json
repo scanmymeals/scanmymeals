@@ -1,0 +1,20 @@
+{
+  "name": "scanmymeals",
+  "displayName": "ScanMyMeals",
+  "version": "1.0.0",
+  "description": "Log meals in a chat and see calories, macros, vitamins and minerals against your own targets.",
+  "author": {
+    "name": "ScanMyMeals",
+    "email": "info@scanmymeals.com",
+    "url": "https://scanmymeals.com"
+  },
+  "homepage": "https://scanmymeals.com",
+  "repository": "https://github.com/scanmymeals/scanmymeals",
+  "license": "MIT",
+  "keywords": ["nutrition", "calories", "macros", "protein", "vitamins", "food log", "health"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://api.scanmymeals.com/docs",
+  "supportUrl": "https://scanmymeals.com/contact",
+  "privacyPolicyUrl": "https://scanmymeals.com/privacy",
+  "termsOfServiceUrl": "https://scanmymeals.com/terms"
+}

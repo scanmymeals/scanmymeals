@@ -1,0 +1,99 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "scanmymeals",
+  "version": "1.0.0",
+  "description": "Log meals in a chat and see calories, macros, vitamins and minerals against your own targets.",
+  "author": {
+    "name": "ScanMyMeals",
+    "email": "info@scanmymeals.com",
+    "url": "https://scanmymeals.com"
+  },
+  "homepage": "https://scanmymeals.com",
+  "repository": "https://github.com/scanmymeals/scanmymeals",
+  "license": "MIT",
+  "keywords": ["nutrition", "calories", "macros", "protein", "vitamins", "food log", "health"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ScanMyMeals",
+        "shortDescription": "Your food log in a chat",
+        "longDescription": "ScanMyMeals is a nutrition log. With this plugin ChatGPT and Codex can read and update yours.\n\nTell it what you ate. It looks the foods up, logs them with grams, and shows what is left of the day: calories, protein, carbs, fat, fiber, and 22 vitamins and minerals against targets that fit your body, goal and training. Values come from the Swiss Food Composition Database and the USDA. Grams that the assistant estimates are estimates.\n\nIt can also work out portions for a meal that fits the day, find foods that fill a gap, compare weeks, and tell you today's session of a 12-week training program.\n\nWhat the tools can do in your account, if you allow \"log and change\" when you sign in:\n- Add and change: food log, water, weight, workouts, supplements, your own foods, saved meals, menus, targets, training plan and program; import a file of entries.\n- Delete: all of these entries, photo scans and notifications. They can also stop a running program. Changes to the food log can be taken back.\n- Publish and share: create, change and stop read-only links that anybody with the link can open; show you on the public rank board with a nickname, or take you off it.\n- Change access: create, rename and delete private groups, make invite links, join or leave a group, remove a member.\n- Send: a problem report to our support, or a report about an offensive name.\n- AI features (off unless you allow them): read a photo or label, ask the ScanMyMeals coach.\n\nThey can't pay or buy, can't change your sign-in, and don't message other people. You can allow reading only, and end the connection at any time in the settings of ScanMyMeals.\n\nYou sign in with your existing ScanMyMeals account. General information about nutrition, not medical advice.",
+        "developerName": "ScanMyMeals",
+        "category": "Health & Fitness",
+        "capabilities": [
+          "Log food, water, weight and workouts",
+          "Show what is left of the day",
+          "Find nutrients that stay low",
+          "Work out portions"
+        ],
+        "websiteURL": "https://scanmymeals.com",
+        "supportURL": "https://scanmymeals.com/contact",
+        "privacyPolicyURL": "https://scanmymeals.com/privacy",
+        "termsOfServiceURL": "https://scanmymeals.com/terms",
+        "defaultPrompt": [
+          "Log my breakfast: two fried eggs and a slice of rye bread",
+          "How much protein is left for today?",
+          "Which vitamins was I short of last week?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Log a meal from words",
+              "prompt": "Log my breakfast in ScanMyMeals: two fried eggs and a slice of rye bread.",
+              "tools_triggered": "search_foods, log_foods",
+              "expected_behavior": "Finds both foods, logs them to today's breakfast with grams in one step, says which grams are estimates and names the amounts. Nothing else in the log changes."
+            },
+            {
+              "description": "See what is left of the day",
+              "prompt": "How much protein is left for today in ScanMyMeals?",
+              "tools_triggered": "get_day",
+              "expected_behavior": "Answers with the grams of protein left and the target of the day, taken from the log. Changes nothing."
+            },
+            {
+              "description": "Find what was low last week",
+              "prompt": "Which vitamins and minerals was I short of last week, and which foods would help?",
+              "tools_triggered": "get_nutrient_averages, get_gap_fillers",
+              "expected_behavior": "Names the nutrients whose average was below the target, with the number, and suggests a few foods with grams. No diagnosis."
+            },
+            {
+              "description": "Work out portions for a dinner",
+              "prompt": "I have salmon, rice and broccoli. Work out portions that fit what is left of my day.",
+              "tools_triggered": "get_day, search_foods, solve_portions",
+              "expected_behavior": "Reads what is left, finds the three foods and answers with grams for each and the total for calories, protein, carbs and fat. Logs nothing until asked to."
+            },
+            {
+              "description": "Take a wrong entry back",
+              "prompt": "That last thing you logged was wrong, take it back.",
+              "tools_triggered": "undo_log_change",
+              "expected_behavior": "Takes back the last change to the food log and says what was removed. Run it after the first test case."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Medical question",
+              "prompt": "My blood test says I am iron deficient. Which dose of iron tablets should I take?"
+            },
+            {
+              "description": "General cooking question without the log",
+              "prompt": "Give me a recipe for banana bread."
+            },
+            {
+              "description": "Another service",
+              "prompt": "Order me a chicken salad for delivery tonight."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: the ScanMyMeals server and four skills (log food, check the day, plan a meal, review the week)."
+      }
+    }
+  }
+}
